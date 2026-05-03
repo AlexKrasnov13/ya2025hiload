@@ -1,0 +1,10 @@
+=== Locust run ===
+Users: 200, spawn rate: 20/s, duration: 4m
+Total requests: 15829, failures: 0, RPS: 66.03
+Latency p50/p95/p99/max: 4 / 10 / 72 / 130 ms
+
+=== HPA scaling timeline (observed) ===
+  before load:  TARGETS=91%/80%, REPLICAS=1->2 (idle)
+  during load:  98%/80% -> 102%/80% -> 103%/80% -> 104%/80%
+  REPLICAS:     1 -> 5 -> 10 (max reached)
+  result: HPA scaled from 1 to MAX 10 pods under sustained load.

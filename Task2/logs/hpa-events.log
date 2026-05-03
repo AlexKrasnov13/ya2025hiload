@@ -1,0 +1,37 @@
+=== HPA final state ===
+NAME           REFERENCE                 TARGETS    MINPODS   MAXPODS   REPLICAS   AGE
+scaletestapp   Deployment/scaletestapp   104%/80%   1         10        10         44m
+
+=== Pods (10/10 = MAX) ===
+NAME                            READY   STATUS    RESTARTS   AGE
+scaletestapp-776fc9466f-6zsjv   1/1     Running   0          22m
+scaletestapp-776fc9466f-8nl9g   1/1     Running   0          20m
+scaletestapp-776fc9466f-dtxmw   1/1     Running   0          25m
+scaletestapp-776fc9466f-g8k7b   1/1     Running   0          23m
+scaletestapp-776fc9466f-l2v62   1/1     Running   0          21m
+scaletestapp-776fc9466f-q8sks   1/1     Running   0          24m
+scaletestapp-776fc9466f-st4hv   1/1     Running   0          20m
+scaletestapp-776fc9466f-t95nv   1/1     Running   0          19m
+scaletestapp-776fc9466f-vd4kx   1/1     Running   0          26m
+scaletestapp-776fc9466f-w6dpk   1/1     Running   0          27m
+
+=== Per-pod memory ===
+NAME                            CPU(cores)   MEMORY(bytes)   
+scaletestapp-776fc9466f-6zsjv   1m           19Mi            
+scaletestapp-776fc9466f-8nl9g   1m           20Mi            
+scaletestapp-776fc9466f-dtxmw   1m           20Mi            
+scaletestapp-776fc9466f-g8k7b   1m           19Mi            
+scaletestapp-776fc9466f-l2v62   1m           19Mi            
+scaletestapp-776fc9466f-q8sks   1m           20Mi            
+scaletestapp-776fc9466f-st4hv   1m           19Mi            
+scaletestapp-776fc9466f-t95nv   1m           19Mi            
+scaletestapp-776fc9466f-vd4kx   1m           19Mi            
+scaletestapp-776fc9466f-w6dpk   23m          28Mi            
+
+=== HPA SuccessfulRescale events ===
+Events:
+  Type     Reason                        Age                 From                       Message
+  ----     ------                        ----                ----                       -------
+  Warning  FailedComputeMetricsReplicas  41m (x12 over 44m)  horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get memory resource metric value: failed to get memory utilization: unable to get metrics for resource memory: no metrics returned from resource metrics API
+  Warning  FailedGetResourceMetric       29m (x61 over 44m)  horizontal-pod-autoscaler  failed to get memory utilization: unable to get metrics for resource memory: no metrics returned from resource metrics API
+  Normal   SuccessfulRescale             23m                 horizontal-pod-autoscaler  New size: 5; reason: memory resource utilization (percentage of request) above target
